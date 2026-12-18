@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b14">
+    <title>MAGNET VELOCITY | Documentation</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <img src="logo.png" class="brand-logo" alt="Logo">
+        MAGNET <strong>VELOCITY</strong>
+    </a>
+
+    <nav>
+        <a href="#documentation">Documentation</a>
+        <a href="#overview">Overview</a>
+        <a href="#help">Help</a>
+        <a href="https://github.com/adamcool2017/Magnet-Velocity" class="github-link">GitHub</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero">
+    <div>
+        <p class="eyebrow">OFFICIAL PROJECT DOCUMENTATION</p>
+        <h1>MAGNET <span>VELOCITY</span></h1>
+
+        <p class="hero-description">
+            Smart cycling technology. Real-time speed measurement.
+            Built with ESP32 and Python.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#documentation" class="button primary">Explore Documentation</a>
+            <a href="speedometer.html" class="button try-button">TRY IT FOR FREE</a>
+            <a href="https://github.com/adamcool2017/Magnet-Velocity"
+               class="button secondary">View GitHub</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="speed-card">
+            <div class="speed-card-top">
+                <span>MAGNET VELOCITY</span>
+                <span class="status-dot"></span>
+            </div>
+
+            <div class="speed-decoration">
+                <div class="speed-ring">
+                    <span class="speed-number">--</span>
+                    <span class="speed-unit">KM/H</span>
+                </div>
+            </div>
+
+            <div class="speed-card-footer">
+                <span>DOCUMENTATION PREVIEW</span>
+                <span>ESP32 SYSTEM</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="documentation">
+    <div class="section-heading">
+        <p class="eyebrow">LEARN THE SYSTEM</p>
+        <h2>Project Documentation</h2>
+        <p>Everything you need to understand MAGNET VELOCITY.</p>
+    </div>
+
+    <div class="docs-grid">
+        <article class="doc-card">
+            <span class="card-number">01</span>
+            <h3>Project Overview</h3>
+            <p>Discover how the ESP32 and magnetic sensor measure bicycle speed.</p>
+            <a href="#overview">Learn more →</a>
+        </article>
+
+        <article class="doc-card">
+            <span class="card-number">02</span>
+            <h3>Hardware</h3>
+            <p>Explore the ESP32, magnetic sensor, wheel magnet and connections.</p>
+            <a href="#hardware">Learn more →</a>
+        </article>
+
+        <article class="doc-card">
+            <span class="card-number">03</span>
+            <h3>Installation</h3>
+            <p>Learn about the software and requirements for the system.</p>
+            <a href="#installation">Learn more →</a>
+        </article>
+
+        <article class="doc-card">
+            <span class="card-number">04</span>
+            <h3>Speed Calculation</h3>
+            <p>Understand how wheel rotations are converted into speed.</p>
+            <a href="#calculation">Learn more →</a>
+        </article>
+    </div>
+</section>
+
+<section class="section information-section" id="overview">
+    <div class="information-card">
+        <p class="eyebrow">01 / OVERVIEW</p>
+        <h3>How MAGNET VELOCITY Works</h3>
+        <p>
+            MAGNET VELOCITY uses an ESP32 and a magnetic sensor to detect
+            wheel rotations. A magnet attached to the bicycle wheel passes
+            the sensor once per revolution.
+        </p>
+        <p>
+            The ESP32 calculates the bicycle's speed and sends the data
+            through USB serial communication to a computer application.
+        </p>
+        <ul>
+            <li>Real-time bicycle speed</li>
+            <li>Maximum speed tracking</li>
+            <li>Magnet detection counting</li>
+            <li>KM/H and MPH measurements</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section information-section" id="hardware">
+    <div class="information-card">
+        <p class="eyebrow">02 / HARDWARE</p>
+        <h3>Hardware Components</h3>
+        <ul>
+            <li>ESP32-WROOM-32D development board</li>
+            <li>HW-477 magnetic sensor</li>
+            <li>Wheel magnet</li>
+            <li>USB cable</li>
+        </ul>
+        <p>
+            The magnetic sensor signal is connected to GPIO14.
+            The sensor detects the magnet as the wheel rotates.
+        </p>
+        <div class="notice">
+            Always check the sensor's voltage requirements and
+            ESP32 input limits before connecting wires.
+        </div>
+    </div>
+</section>
+
+<section class="section information-section" id="installation">
+    <div class="information-card">
+        <p class="eyebrow">03 / SOFTWARE</p>
+        <h3>Software Requirements</h3>
+        <ul>
+            <li>MicroPython firmware on the ESP32</li>
+            <li>Python desktop application</li>
+            <li>PySerial for desktop serial communication</li>
+            <li>A USB data cable</li>
+        </ul>
+        <p>
+            The browser speedometer uses Web Serial and does not require
+            PySerial. It reads the ESP32's serial data directly.
+        </p>
+    </div>
+</section>
+
+<section class="section information-section" id="calculation">
+    <div class="information-card">
+        <p class="eyebrow">04 / MATHEMATICS</p>
+        <h3>Speed Calculation</h3>
+        <p>
+            The bicycle's speed depends on the wheel circumference
+            and the time taken to complete one revolution.
+        </p>
+        <div class="formula">
+            Speed = Wheel Circumference ÷ Time per Revolution
+        </div>
+        <p>
+            To convert metres per second into kilometres per hour,
+            multiply the result by 3.6.
+        </p>
+    </div>
+</section>
+
+<section class="section help-section" id="help">
+    <div class="section-heading">
+        <p class="eyebrow">SUPPORT</p>
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+        <details>
+            <summary>How do I connect my ESP32?</summary>
+            <p>
+                Connect the ESP32 to your computer using a USB data cable.
+                Open the browser speedometer in Chrome or Edge and select
+                Connect ESP32.
+            </p>
+        </details>
+
+        <details>
+            <summary>Why is my speed showing zero?</summary>
+            <p>
+                Check that the sensor detects the magnet and that your
+                ESP32 is sending correctly formatted serial data.
+            </p>
+        </details>
+
+        <details>
+            <summary>Which browsers are supported?</summary>
+            <p>
+                Chrome and Microsoft Edge on supported desktop systems
+                are recommended because the speedometer uses Web Serial.
+            </p>
+        </details>
+
+        <details>
+            <summary>Does the website need an installation?</summary>
+            <p>
+                No. The browser speedometer runs directly on the website.
+                You only need a supported browser and a USB-connected ESP32.
+            </p>
+        </details>
+    </div>
+</section>
+
+<section class="github-banner">
+    <p class="eyebrow">OPEN SOURCE PROJECT</p>
+    <h2>Explore the Project</h2>
+    <p>Visit the GitHub repository to explore MAGNET VELOCITY.</p>
+    <a href="https://github.com/adamcool2017/Magnet-Velocity"
+       class="button primary">Visit GitHub</a>
+</section>
+</main>
+
+<footer>
+    <img src="logo.png" class="footer-logo" alt="MAGNET VELOCITY">
+    <div class="footer-brand">MAGNET VELOCITY</div>
+    <p>Smart cycling technology. Built with ESP32.</p>
+    <p class="copyright">© <span id="year"></span> MAGNET VELOCITY</p>
+</footer>
+
+</body>
+</html>

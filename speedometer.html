@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b14">
+    <title>Live Speedometer | MAGNET VELOCITY</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="speedometer.css">
+    <script src="speedometer.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <img src="logo.png" alt="Logo">
+        MAGNET <strong>VELOCITY</strong>
+    </a>
+
+    <a href="index.html" class="back-link">← Documentation</a>
+</header>
+
+<main class="dashboard">
+
+    <div class="heading">
+        <p class="eyebrow">LIVE BICYCLE TELEMETRY</p>
+        <h1>Speedometer</h1>
+        <p>Connect your ESP32 and view your bicycle speed in real time.</p>
+    </div>
+
+    <section class="connection-panel">
+        <div class="connection-info">
+            <span id="statusDot" class="status-dot"></span>
+            <div>
+                <strong id="connectionStatus">Not connected</strong>
+                <p id="connectionMessage">Connect your ESP32 using USB.</p>
+            </div>
+        </div>
+
+        <div class="connection-buttons">
+            <button id="connectButton" class="button primary">
+                Connect ESP32
+            </button>
+
+            <button id="disconnectButton" class="button secondary" disabled>
+                Disconnect
+            </button>
+        </div>
+    </section>
+
+    <section class="main-speed-card">
+        <p class="card-label">CURRENT SPEED</p>
+
+        <div class="speed-display">
+            <span id="speedKmh">0.00</span>
+            <span class="unit">KM/H</span>
+        </div>
+
+        <div class="speed-divider"></div>
+
+        <div class="mph-display">
+            <span id="speedMph">0.00</span>
+            <span>MPH</span>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <p>MAXIMUM SPEED</p>
+            <strong id="maxSpeed">0.00</strong>
+            <span>KM/H</span>
+        </div>
+
+        <div class="stat-card">
+            <p>MAGNET PASSES</p>
+            <strong id="magnetCount">0</strong>
+            <span>DETECTIONS</span>
+        </div>
+    </section>
+
+    <section class="control-panel">
+        <h2>Wheel Settings</h2>
+
+        <label for="circumferenceInput">
+            Wheel circumference (metres)
+        </label>
+
+        <div class="circumference-controls">
+            <input
+                type="number"
+                id="circumferenceInput"
+                min="0.1"
+                max="5"
+                step="0.001"
+                value="2.100"
+            >
+
+            <button id="applyCircumferenceButton" class="button primary">
+                Apply
+            </button>
+        </div>
+
+        <p class="setting-help">
+            Enter your wheel circumference in metres.
+            Allowed range: 0.1–5.0 metres.
+        </p>
+
+        <p id="circumferenceStatus" class="setting-status">
+            Default circumference: 2.100 m
+        </p>
+    </section>
+
+    <section class="control-panel">
+        <h2>Controls</h2>
+
+        <button id="resetButton" class="button secondary">
+            Reset Maximum Speed
+        </button>
+    </section>
+
+    <section class="instructions">
+        <h2>Connection Instructions</h2>
+
+        <ol>
+            <li>Connect your ESP32 to your computer using USB.</li>
+            <li>Open this page in Chrome or Microsoft Edge.</li>
+            <li>Click Connect ESP32.</li>
+            <li>Select your ESP32 serial port.</li>
+            <li>Set your wheel circumference and click Apply.</li>
+            <li>Rotate your bicycle wheel to see the readings.</li>
+        </ol>
+
+        <div class="notice">
+            Serial speed: 115200 baud.
+            <br>
+            Data format: <code>DATA,MPH,KMH,MAGNET_COUNT,MAX_SPEED</code>
+        </div>
+    </section>
+
+    <p class="footer-text">MAGNET VELOCITY · LIVE SYSTEM</p>
+
+</main>
+
+</body>
+</html>

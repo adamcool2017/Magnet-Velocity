@@ -168,7 +168,7 @@ This project demonstrates how software and hardware can work together to create 
 
 ## 💡 PROJECT MOTTO
 
-**"Small changes make big changes."**
+**"Every great invention begins with an effort."**
 
 ---
 

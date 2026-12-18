@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAGNET VELOCITY | Documentation</title>
+
+    <meta name="description" content="Official MAGNET VELOCITY documentation and help center. Learn about the ESP32 bicycle speedometer, installation, setup and troubleshooting.">
+
+    <meta name="theme-color" content="#070b14">
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#" class="brand">
+        <img src="logo.png" alt="MAGNET VELOCITY Logo" class="brand-logo">
+        <span>MAGNET <strong>VELOCITY</strong></span>
+    </a>
+
+    <nav>
+        <a href="#documentation">Documentation</a>
+        <a href="#help">Help Center</a>
+        <a href="https://github.com/adamcool2017/Magnet-Velocity"
+           target="_blank" rel="noopener noreferrer"
+           class="github-link">GitHub ↗</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <span class="eyebrow">OFFICIAL PROJECT DOCUMENTATION</span>
+
+            <h1>MAGNET <span>VELOCITY</span></h1>
+
+            <p class="hero-description">
+                Smart cycling technology. Real-time speed measurement.
+                Built with ESP32 and Python.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#documentation" class="button primary">
+                    Explore Documentation →
+                </a>
+
+                <a href="https://github.com/adamcool2017/Magnet-Velocity"
+                   target="_blank" rel="noopener noreferrer"
+                   class="button secondary">
+                    View GitHub
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="speed-card">
+
+                <div class="speed-card-top">
+                    <span>MAGNET VELOCITY</span>
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="speed-decoration">
+                    <div class="speed-ring">
+                        <span class="speed-number">--</span>
+                        <span class="speed-unit">KM/H</span>
+                    </div>
+                </div>
+
+                <div class="speed-card-footer">
+                    <span>DOCUMENTATION PREVIEW</span>
+                    <span>ESP32 SYSTEM</span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DOCUMENTATION -->
+    <section class="section" id="documentation">
+
+        <div class="section-heading">
+            <span class="eyebrow">LEARN THE SYSTEM</span>
+            <h2>Documentation</h2>
+            <p>Everything you need to understand MAGNET VELOCITY.</p>
+        </div>
+
+        <div class="docs-grid">
+
+            <article class="doc-card">
+                <span class="card-number">01</span>
+                <h3>Project Overview</h3>
+                <p>Discover what MAGNET VELOCITY is and how the system works.</p>
+                <a href="#overview">Read more →</a>
+            </article>
+
+            <article class="doc-card">
+                <span class="card-number">02</span>
+                <h3>Hardware</h3>
+                <p>Learn about the ESP32, magnetic sensor and wheel magnet.</p>
+                <a href="#hardware">Read more →</a>
+            </article>
+
+            <article class="doc-card">
+                <span class="card-number">03</span>
+                <h3>Installation</h3>
+                <p>Understand the software setup and project requirements.</p>
+                <a href="#installation">Read more →</a>
+            </article>
+
+            <article class="doc-card">
+                <span class="card-number">04</span>
+                <h3>Speed Calculation</h3>
+                <p>Understand wheel circumference and speed calculation.</p>
+                <a href="#calculation">Read more →</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section information-section" id="overview">
+
+        <div class="section-heading">
+            <span class="eyebrow">01 / INTRODUCTION</span>
+            <h2>Project Overview</h2>
+        </div>
+
+        <div class="information-card">
+
+            <h3>What is MAGNET VELOCITY?</h3>
+
+            <p>
+                MAGNET VELOCITY is an ESP32-based bicycle speedometer.
+                It uses a magnetic sensor to detect wheel rotations and
+                calculates bicycle speed using wheel circumference.
+            </p>
+
+            <p>
+                A custom Python desktop application displays speed,
+                maximum speed and the number of magnet detections.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Real-time bicycle speed measurement.</li>
+                <li>Speed displayed in KM/H and MPH.</li>
+                <li>Maximum speed tracking.</li>
+                <li>Wheel rotation detection.</li>
+                <li>Custom Python desktop interface.</li>
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- HARDWARE -->
+    <section class="section information-section" id="hardware">
+
+        <div class="section-heading">
+            <span class="eyebrow">02 / COMPONENTS</span>
+            <h2>Hardware</h2>
+        </div>
+
+        <div class="information-card">
+
+            <h3>Main Components</h3>
+
+            <ul>
+                <li><strong>ESP32:</strong> Processes sensor readings and calculates speed.</li>
+                <li><strong>HW-477 magnetic sensor:</strong> Detects the passing wheel magnet.</li>
+                <li><strong>Wheel magnet:</strong> Produces one detection per revolution.</li>
+                <li><strong>USB connection:</strong> Connects the ESP32 to the computer.</li>
+            </ul>
+
+            <h3>Sensor Connection</h3>
+
+            <p>The current project configuration uses:</p>
+
+            <div class="code-display">
+                <p>Sensor OUT → ESP32 GPIO14</p>
+                <p>Sensor GND → ESP32 GND</p>
+                <p>Sensor VCC → Appropriate supply voltage</p>
+            </div>
+
+            <p class="notice">
+                Important: ESP32 GPIO pins use 3.3V logic.
+                Verify that the sensor output voltage is safe
+                before connecting it.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- INSTALLATION -->
+    <section class="section information-section" id="installation">
+
+        <div class="section-heading">
+            <span class="eyebrow">03 / SETUP</span>
+            <h2>Installation</h2>
+        </div>
+
+        <div class="information-card">
+
+            <h3>Requirements</h3>
+
+            <ul>
+                <li>ESP32 development board.</li>
+                <li>Compatible MicroPython firmware.</li>
+                <li>Magnetic sensor and wheel magnet.</li>
+                <li>Python installed on your computer.</li>
+                <li>PySerial Python package.</li>
+            </ul>
+
+            <h3>Desktop Application Setup</h3>
+
+            <p>Install the serial communication library:</p>
+
+            <div class="code-display">
+                <code>pip install pyserial</code>
+            </div>
+
+            <p>
+                Download the project files from the GitHub repository.
+                Follow the README instructions for the correct firmware
+                and desktop application setup.
+            </p>
+
+            <a class="inline-link"
+               href="https://github.com/adamcool2017/Magnet-Velocity#readme"
+               target="_blank" rel="noopener noreferrer">
+                Read the GitHub README →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CALCULATION -->
+    <section class="section information-section" id="calculation">
+
+        <div class="section-heading">
+            <span class="eyebrow">04 / HOW IT WORKS</span>
+            <h2>Speed Calculation</h2>
+        </div>
+
+        <div class="information-card">
+
+            <h3>How is speed measured?</h3>
+
+            <p>
+                Every time the magnet passes the magnetic sensor,
+                the ESP32 detects a wheel revolution.
+            </p>
+
+            <div class="formula">
+                Speed (km/h) =
+                (Circumference ÷ Time per revolution) × 3.6
+            </div>
+
+            <h3>Wheel Circumference</h3>
+
+            <p>
+                Wheel circumference is the distance travelled by the
+                bicycle in one complete wheel revolution.
+            </p>
+
+            <p>
+                An incorrect circumference setting causes inaccurate
+                speed readings. Measuring the actual rolling distance
+                is recommended.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- HELP CENTER -->
+    <section class="section help-section" id="help">
+
+        <div class="section-heading">
+            <span class="eyebrow">SUPPORT</span>
+            <h2>Help Center</h2>
+            <p>Common questions and troubleshooting information.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>Why does my speed show zero?</summary>
+                <p>
+                    Check the sensor wiring, magnet position and ESP32
+                    connection. Make sure the magnet passes close enough
+                    to the sensor to be detected.
+                </p>
+            </details>
+
+            <details>
+                <summary>Why is my speed inaccurate?</summary>
+                <p>
+                    Check the wheel circumference setting. The value must
+                    represent the distance travelled during one complete
+                    wheel revolution.
+                </p>
+            </details>
+
+            <details>
+                <summary>Why does the desktop application not connect?</summary>
+                <p>
+                    Check the USB cable, COM port and serial connection.
+                    Close other programs that might already be using
+                    the ESP32 serial port.
+                </p>
+            </details>
+
+            <details>
+                <summary>What does maximum speed mean?</summary>
+                <p>
+                    Maximum speed records the highest speed detected
+                    during the current tracking session.
+                </p>
+            </details>
+
+        </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="github-banner">
+
+        <span class="eyebrow">OPEN SOURCE PROJECT</span>
+
+        <h2>Explore MAGNET VELOCITY</h2>
+
+        <p>
+            Visit the GitHub repository to explore the source code,
+            project files and updates.
+        </p>
+
+        <a href="https://github.com/adamcool2017/Magnet-Velocity"
+           target="_blank" rel="noopener noreferrer"
+           class="button primary">
+            Visit GitHub Repository ↗
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <img src="logo.png" alt="MAGNET VELOCITY" class="footer-logo">
+
+    <div class="footer-brand">MAGNET VELOCITY</div>
+
+    <p>Documentation & Help Center</p>
+
+    <p class="copyright">
+        Made by Adam Sayed Ali · © <span id="year"></span>
+    </p>
+
+</footer>
+
+</body>
+</html>
